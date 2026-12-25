@@ -325,7 +325,8 @@ function saveRecipe(f) {
 // ---------- video ----------
 const video = { frame: null, clip: null };
 const SITES = {
-  tiktok: (v) => `https://www.tiktok.com/player/v1/${v.id}?rel=0&autoplay=1&music_info=0&description=0`,
+  // Phones only autoplay without sound: fine for a short bit, not for the whole video.
+  tiktok: (v, from) => `https://www.tiktok.com/player/v1/${v.id}?rel=0&autoplay=${from == null ? 0 : 1}&music_info=0&description=0`,
   youtube: (v, from) => `https://www.youtube-nocookie.com/embed/${v.id}?playsinline=1&rel=0&autoplay=1&start=${Math.floor(from ?? 0)}`,
   instagram: (v) => `https://www.instagram.com/reel/${v.id}/embed/`,
 };
