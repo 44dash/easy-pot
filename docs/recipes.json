@@ -1,0 +1,138 @@
+[
+  {
+    "id": "beef-stew",
+    "title": "Beef stew",
+    "blurb": "Soft beef, whole potatoes and a thick gravy.",
+    "kind": "pressure",
+    "serves": 6,
+    "prep": 20,
+    "liquidMl": 500,
+    "pot": { "base": "#7b3a1a", "bits": [["cube", "#4f2412", 10], ["ball", "#ecc77a", 6], ["disc", "#ee8a2c", 9], ["leaf", "#4c8a3c", 9]] },
+    "ingredients": [
+      { "qty": "1 kg", "item": "chuck steak or gravy beef", "note": "cut in big chunks" },
+      { "qty": "1 tbsp", "item": "oil" },
+      { "qty": "1", "item": "onion", "note": "chopped" },
+      { "qty": "2 cloves", "item": "garlic", "note": "chopped" },
+      { "qty": "3", "item": "carrots", "note": "cut in thick pieces" },
+      { "qty": "8", "item": "small potatoes", "note": "left whole" },
+      { "qty": "2 tbsp", "item": "tomato paste" },
+      { "qty": "1 tbsp", "item": "Worcestershire sauce" },
+      { "qty": "2 cups (500 ml)", "item": "beef stock" },
+      { "qty": "2 tbsp", "item": "cornflour" }
+    ],
+    "steps": [
+      { "title": "Brown the beef", "sear": { "time": 10, "level": "High" }, "text": "Add the oil. Put in half the beef. Leave it 3 minutes, turn it, then take it out. Do the other half.", "tip": "Use the plastic spoon that came with the cooker. Metal scratches the pot." },
+      { "title": "Fill the pot", "text": "Put all the beef back in. Add the onion, garlic, carrots and potatoes. Add the tomato paste, Worcestershire sauce and stock. Stir well and scrape the bottom." },
+      { "title": "Cook it", "cook": { "mode": "pressure", "program": "beef", "time": 40 } },
+      { "title": "Make the gravy thick", "sear": { "time": 3, "level": "Low" }, "text": "Mix the cornflour with 3 tablespoons of cold water in a cup. Pour it in. Stir gently until the gravy is thick.", "tip": "Leave the lid off for this part." },
+      { "title": "Eat", "text": "Taste it. Add salt and pepper if it needs it. Serve in bowls." }
+    ],
+    "keeps": "3 days in the fridge, or 3 months in the freezer."
+  },
+  {
+    "id": "french-dip-rolls",
+    "title": "Hot beef rolls with dipping gravy",
+    "blurb": "Thin beef and melted cheese in a roll, dipped in gravy.",
+    "kind": "pressure",
+    "serves": 4,
+    "prep": 15,
+    "liquidMl": 500,
+    "pot": { "base": "#8a5423", "bits": [["strip", "#5d2f1c", 16], ["ring", "#e8cf9a", 7], ["leaf", "#6d8a3a", 6]] },
+    "video": { "site": "tiktok", "id": "7082098098184539435", "by": "@pressurecookingtoday", "url": "https://www.tiktok.com/@pressurecookingtoday/video/7082098098184539435" },
+    "heads": "The video does not say the amounts or the cooking time. The ones here are our best guess.",
+    "ingredients": [
+      { "qty": "750 g", "item": "rump or topside beef", "note": "ask the butcher to slice it thin" },
+      { "qty": "2 cups (500 ml)", "item": "beef stock" },
+      { "qty": "1 packet", "item": "French onion soup mix" },
+      { "qty": "1 tsp", "item": "garlic powder" },
+      { "qty": "1 tsp", "item": "dried thyme" },
+      { "qty": "4", "item": "long bread rolls" },
+      { "qty": "some", "item": "butter" },
+      { "qty": "8 slices", "item": "Swiss cheese" }
+    ],
+    "steps": [
+      { "title": "Beef in", "text": "Put the sliced beef in the pot. Pull the slices apart so they are not in one lump.", "at": 2, "until": 4 },
+      { "title": "Stock in", "text": "Pour the beef stock over the beef.", "at": 4, "until": 6 },
+      { "title": "Add the flavour", "text": "Add the soup mix, garlic powder and thyme. Stir it all through.", "at": 6, "until": 9 },
+      { "title": "Cook it", "cook": { "mode": "pressure", "program": "manual", "time": 10, "level": "High" } },
+      { "title": "Fill the rolls", "text": "Cut the rolls open and butter them. Lift the beef out with tongs and pile it on.", "at": 14, "until": 18 },
+      { "title": "Melt the cheese", "text": "Lay 2 slices of cheese on each roll. Put them under the grill for 1 to 2 minutes, until the cheese melts.", "tip": "Stay and watch. Bread burns fast.", "at": 18, "until": 20 },
+      { "title": "Dip and eat", "text": "Pour the gravy from the pot into small bowls. Dip the roll in as you eat.", "at": 20, "until": 22 }
+    ],
+    "keeps": "Beef and gravy keep 3 days in the fridge."
+  },
+  {
+    "id": "bbq-pulled-chicken",
+    "title": "BBQ pulled chicken",
+    "blurb": "Put it on at lunch. It falls apart by dinner.",
+    "kind": "slow",
+    "serves": 6,
+    "prep": 10,
+    "liquidMl": 375,
+    "pot": { "base": "#8c2f16", "bits": [["strip", "#d98d4e", 18], ["strip", "#b85e2b", 10], ["leaf", "#4c8a3c", 5]] },
+    "ingredients": [
+      { "qty": "1 kg", "item": "chicken thigh fillets", "note": "thawed, not frozen" },
+      { "qty": "1 cup (250 ml)", "item": "BBQ sauce" },
+      { "qty": "½ cup (125 ml)", "item": "chicken stock" },
+      { "qty": "1 tbsp", "item": "Worcestershire sauce" },
+      { "qty": "1 tsp", "item": "smoked paprika" },
+      { "qty": "6", "item": "soft bread rolls" },
+      { "qty": "1 bag", "item": "coleslaw" }
+    ],
+    "steps": [
+      { "title": "Mix the sauce", "text": "Put the BBQ sauce, stock, Worcestershire sauce and paprika in the pot. Stir." },
+      { "title": "Chicken in", "text": "Add the chicken. Turn it over so the sauce covers all of it." },
+      { "title": "Cook it", "cook": { "mode": "slow", "time": 240, "level": "High" } },
+      { "title": "Pull it apart", "text": "Lift the chicken into a big bowl. Pull it apart with two forks. Put it back in the sauce and stir.", "tip": "Do this in a bowl. Forks scratch the pot." },
+      { "title": "Eat", "text": "Pile it on the rolls with coleslaw." }
+    ],
+    "keeps": "3 days in the fridge, or 3 months in the freezer."
+  },
+  {
+    "id": "chicken-vegetable-soup",
+    "title": "Chicken and vegetable soup",
+    "blurb": "Everything goes in at once. Nothing to fry.",
+    "kind": "pressure",
+    "serves": 6,
+    "prep": 15,
+    "liquidMl": 1500,
+    "pot": { "base": "#dda83c", "bits": [["cube", "#f6e7c4", 9], ["disc", "#ee8a2c", 10], ["ring", "#a9c96a", 8], ["leaf", "#3f7d3a", 8]] },
+    "ingredients": [
+      { "qty": "600 g", "item": "chicken thigh fillets", "note": "thawed, not frozen" },
+      { "qty": "1", "item": "onion", "note": "chopped" },
+      { "qty": "3", "item": "carrots", "note": "sliced" },
+      { "qty": "2 sticks", "item": "celery", "note": "sliced" },
+      { "qty": "2", "item": "potatoes", "note": "cut in chunks" },
+      { "qty": "6 cups (1.5 litres)", "item": "chicken stock" },
+      { "qty": "a handful", "item": "parsley", "note": "chopped" }
+    ],
+    "steps": [
+      { "title": "Everything in", "text": "Put the chicken, onion, carrots, celery and potatoes in the pot. Pour in the stock.", "tip": "Stay under the MAX line inside the pot." },
+      { "title": "Cook it", "cook": { "mode": "pressure", "program": "soup", "time": 30 } },
+      { "title": "Shred the chicken", "text": "Lift the chicken into a bowl. Pull it apart with two forks. Put it back in the soup." },
+      { "title": "Eat", "text": "Stir in the parsley. Add salt and pepper if it needs it." }
+    ],
+    "keeps": "3 days in the fridge, or 3 months in the freezer."
+  },
+  {
+    "id": "fluffy-rice",
+    "title": "Plain rice",
+    "blurb": "The cooker picks the time for you.",
+    "kind": "pressure",
+    "serves": 4,
+    "prep": 5,
+    "liquidMl": 360,
+    "pot": { "base": "#e9e2d0", "bits": [["grain", "#fffdf6", 90], ["grain", "#d8cdb2", 30]] },
+    "ingredients": [
+      { "qty": "2 cooker cups", "item": "white rice", "note": "use the small cup that came with the cooker" },
+      { "qty": "to the 2 line", "item": "water" }
+    ],
+    "steps": [
+      { "title": "Wash the rice", "text": "Put the rice in a bowl or sieve. Rinse it with cold water until the water looks clear. Drain it." },
+      { "title": "Rice and water in", "text": "Put the rice in the pot. Add water up to the 2 line for 2 cups of rice. The lines are on the inside of the pot.", "tip": "3 cups of rice goes to the 3 line, and so on." },
+      { "title": "Cook it", "cook": { "mode": "pressure", "program": "rice", "time": 14 } },
+      { "title": "Fluff it", "text": "Loosen the rice with the plastic spoon. Serve." }
+    ],
+    "keeps": "Put leftovers in the fridge within an hour. Eat them the next day."
+  }
+]

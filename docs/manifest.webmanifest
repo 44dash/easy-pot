@@ -1,0 +1,14 @@
+{
+  "name": "Easy Pot",
+  "short_name": "Easy Pot",
+  "description": "Simple recipes for the Philips 3000 multicooker.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9eef0",
+  "theme_color": "#e9eef0",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
