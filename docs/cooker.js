@@ -133,80 +133,29 @@ export function panel(s = {}, { tappable = false } = {}) {
   </svg>`;
 }
 
-const padlock = (x, y, open) => `<g class="lock ${open ? "open" : ""}" transform="translate(${x} ${y})"><rect x="-13" y="-4" width="26" height="20" rx="4"/><path d="${open ? "M-2 -4v-7a8 8 0 0 1 16 0v3" : "M-8 -4v-6a8 8 0 0 1 16 0v6"}"/></g>`;
+const padlock = (x, y, open, on) => `<g class="lock ${on ? "on" : ""}" transform="translate(${x} ${y})"><circle r="46"/><g transform="translate(0 3) scale(1.5)"><rect x="-13" y="-4" width="26" height="20" rx="5"/><path d="${open ? "M-2 -4v-7a8 8 0 0 1 16 0v3" : "M-8 -4v-6a8 8 0 0 1 16 0v6"}"/></g></g>`;
 
 // Lid seen from the front. closing: arrow moves left to the shut padlock.
 export function lidPicture(closing) {
-  const x = closing ? 160 : 262;
-  return `<svg class="scene" viewBox="0 0 360 230" role="img" aria-label="${closing ? "Arrow on lid lines up with the shut padlock" : "Arrow on lid lines up with the open padlock"}">
-    <path class="lid" d="M52 118V74Q52 52 84 46L132 38Q140 14 180 14T228 38L276 46Q308 52 308 74V118Z"/>
-    <path class="handle" d="M132 38Q140 14 180 14T228 38Z"/>
-    <rect class="rim" x="30" y="120" width="300" height="42" rx="12"/>
-    <path class="body" d="M46 162H314V212Q314 226 300 226H60Q46 226 46 212Z"/>
-    <path class="mark" d="M${x - 14} 92h28l-14 20z"/>
-    ${padlock(160, 136, false)}${padlock(262, 136, true)}
-    <circle class="target" cx="${x}" cy="122" r="37"/>
-    <path class="sweep" d="${closing ? "M286 82Q240 70 194 80M206 66l-14 14 18 9" : "M136 82Q182 70 228 80M216 66l14 14-18 9"}"/>
+  const x = closing ? 380 : 580;
+  return `<svg class="scene" viewBox="50 66 860 530" role="img" aria-label="${closing ? "Arrow on lid lines up with the shut padlock" : "Arrow on lid lines up with the open padlock"}">
+    <image href="food/lid-${closing ? "shut" : "open"}.webp" width="960" height="640"/>
+    <path class="mark" d="M${x - 34} 322h68l-34 46z"/>
+    ${padlock(380, 440, false, closing)}${padlock(580, 440, true, !closing)}
+    <path class="sweep" d="${closing ? "M640 268Q500 300 352 268M390 238l-40 29 34 36" : "M320 268Q460 300 608 268M570 238l40 29-34 36"}"/>
   </svg>`;
 }
 
 // The little pin on top of the lid. Up = pressure inside. Down = safe.
-export function pinPicture() {
-  const one = (x, up) => `<g transform="translate(${x} 0)">
-    <path class="lid" d="M-76 176V146Q-76 132-58 128L-44 124Q-40 96 0 96T44 124L58 128Q76 132 76 146V176Z"/>
-    <path class="handle" d="M-44 124Q-40 96 0 96T44 124Z"/>
-    <rect class="${up ? "pinup" : "pindown"}" x="-9" y="${up ? 66 : 92}" width="18" height="${up ? 34 : 9}" rx="3"/>
-    <g class="${up ? "no" : "yes"}" transform="translate(0 34)"><circle r="24"/><path d="${up ? "M-9-9L9 9M9-9L-9 9" : "M-11 0l8 8L11-8"}"/></g>
-    <text class="cap2" y="206" text-anchor="middle">${up ? "Pin up: wait" : "Pin down: safe"}</text></g>`;
-  return `<svg class="scene" viewBox="0 0 360 216" role="img" aria-label="Pin up means wait. Pin down means safe to open.">${one(92, true)}${one(268, false)}</svg>`;
-}
+export const pinPicture = () => `<div class="scene pins">
+    <figure class="no"><img src="food/pin-up.webp" alt=""><figcaption><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Pin up: wait</figcaption></figure>
+    <figure class="yes"><img src="food/pin-down.webp" alt=""><figcaption><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Pin down: safe</figcaption></figure></div>`;
 
-export function steamPicture() {
-  return `<svg class="scene" viewBox="0 0 360 230" role="img" aria-label="Steam comes out of the top of the lid. Keep hands away.">
-    <g class="steam"><path d="M150 64c-18-16 14-24 0-46"/><path d="M180 58c-18-18 16-28 0-52"/><path d="M210 64c-18-16 14-24 0-46"/></g>
-    <path class="lid" d="M52 158V126Q52 108 84 102L132 94Q140 72 180 72T228 94L276 102Q308 108 308 126V158Z"/>
-    <path class="handle" d="M132 94Q140 72 180 72T228 94Z"/>
-    <rect class="rim" x="30" y="160" width="300" height="30" rx="10"/><path class="body" d="M46 190H314V230H46Z"/>
-    <circle class="danger" cx="180" cy="50" r="56"/></svg>`;
-}
+export const cookerPicture = (steam) => `<div class="simmer"><img src="food/cooker.webp" alt="Your cooker">${steam
+  ? `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M38 96c-16-14 12-24 0-42s10-26 0-44"/><path d="M60 92c-16-14 12-24 0-44s10-26 0-44"/><path d="M82 96c-16-14 12-24 0-42s10-26 0-44"/></svg>` : ""}</div>`;
 
 // Light bar on the rim: heating, cooking, keep warm.
 export function barPicture(quiet) {
   const parts = quiet ? ["Cooking", "Keep warm"] : ["Heating up", "Cooking", "Keep warm"];
   return `<ol class="bar">${parts.map((p) => `<li><span></span>${p}</li>`).join("")}</ol>`;
-}
-
-// ---------- the food, seen from above, in the pot ----------
-
-function random(seed) {
-  let t = [...seed].reduce((a, c) => (Math.imul(a, 31) + c.charCodeAt(0)) >>> 0, 7);
-  return () => { t = (t + 0x6d2b79f5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
-}
-const BIT = {
-  cube: [13, (c) => `<rect x="-10" y="-9" width="20" height="18" rx="5" fill="${c}"/><rect x="-7" y="-7" width="11" height="4" rx="2" fill="#fff" opacity=".18"/>`],
-  ball: [15, (c) => `<circle r="12" fill="${c}"/><circle cx="-4" cy="-4" r="3.500" fill="#fff" opacity=".35"/>`],
-  disc: [11, (c) => `<ellipse rx="9.500" ry="8.500" fill="${c}"/><circle r="4" fill="#fff" opacity=".22"/>`],
-  ring: [9, (c) => `<path d="M-7 2a7 7 0 0 1 14 0" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`],
-  leaf: [6, (c) => `<path d="M-6 0Q0-6 6 0 0 6-6 0Z" fill="${c}"/>`],
-  strip: [10, (c) => `<path d="M-13 2Q-4-7 3-1T14-3" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`],
-  grain: [2.5, (c) => `<ellipse rx="4.500" ry="1.900" fill="${c}"/>`],
-};
-export function potArt(seed, pot) {
-  const rnd = random(seed), placed = [];
-  const { base, bits } = pot ?? { base: "#9a5a2b", bits: [["cube", "#6b3517", 9], ["disc", "#ee8a2c", 8], ["leaf", "#4c8a3c", 8]] };
-  const shapes = bits.flatMap(([kind, color, n]) => {
-    const [size, draw] = BIT[kind] ?? BIT.cube;
-    return Array.from({ length: n }, () => {
-      let best = null;
-      for (let i = 0; i < 24; i++) { // keep the spot with most room around it
-        const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * (58 - size);
-        const p = { x: Math.cos(a) * r, y: Math.sin(a) * r, size };
-        p.room = Math.min(99, ...placed.map((q) => Math.hypot(q.x - p.x, q.y - p.y) - q.size - size));
-        if (!best || p.room > best.room) best = p;
-      }
-      placed.push(best);
-      return `<g transform="translate(${best.x.toFixed(1)} ${best.y.toFixed(1)}) rotate(${(rnd() * 360) | 0})">${draw(color)}</g>`;
-    });
-  });
-  return `<svg class="pot" viewBox="-80 -80 160 160" aria-hidden="true"><circle r="78" fill="#c9d1d6"/><circle r="74" fill="#23292e"/><circle r="66" fill="#363d43"/><circle r="61" fill="${base}"/>${shapes.join("")}<path d="M-52-36A63 63 0 0 1-8-62" fill="none" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/></svg>`;
 }

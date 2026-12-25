@@ -18,7 +18,10 @@ Live from `docs/` on GitHub Pages. This repository is public: no names, addresse
 | `kind` | `pressure`, `slow` or `other` (the filter it shows under) |
 | `prep` | hands-on minutes |
 | `liquidMl` | liquid in the pot; pressure cooking needs 250 or more |
-| `pot` | drawing: `base` colour plus `bits` of `[shape, colour, how many]`. Shapes: cube, ball, disc, ring, leaf, strip, grain |
+| `art` | which meal picture: `stew`, `soup`, `curry`, `pasta-bowl`, `rice-bowl`, `roast`, `pulled`, `dip`, `pot` (files in `docs/food/`) |
+| `tint` | its colour: `sun`, `coral`, `mint`, `sky`, `lilac` |
+| `side` | `true` for things that are not a dinner, so the front page does not suggest them |
+| `ingredients[]` | `qty`, `item`, `note` are the words shown. `food` is the id in `docs/groceries.js`, `need` is how much of it in g, ml or pieces (for the grocery list). Use `free: true` for water |
 | `video` | `site` (tiktok, youtube, instagram), `id`, `by`, `url` |
 | `heads` | yellow note at the top. Say here when amounts or times are a guess |
 | `steps[].uses` | which ingredients go in now, by position (first is 0). Shows the amounts on that screen |
@@ -31,3 +34,16 @@ Turning other recipes into this cooker's settings: Instant Pot "high pressure" i
 full for beans, rice or porridge. Tablespoons are Australian (20 ml). Use grams, ml and Celsius.
 
 Cooker facts live in `docs/cooker.js` and come from the Philips HD2616 manual.
+
+## Look
+
+Marigold `#ffc21c`, aubergine `#2b1220`, one colour per dinner. Headings are Bricolage Grotesque, reading text is Atkinson Hyperlegible.
+Every food picture is drawn in 3D by `tools/art.py`. For a new one, add a function there, then:
+
+```
+node tools/panel.mjs <node_modules with playwright>          (only when the cooker's front changes)
+blender -b -P tools/art.py -- work/art name-of-picture
+python tools/pack_art.py work/art                            (small web copies, app icon, logo)
+```
+
+`pack_art.py` lists only what is in that folder in `docs/food/all.json`, so keep the full set in `work/art`.

@@ -7,18 +7,18 @@
     "serves": 6,
     "prep": 20,
     "liquidMl": 500,
-    "pot": { "base": "#7b3a1a", "bits": [["cube", "#4f2412", 10], ["ball", "#ecc77a", 6], ["disc", "#ee8a2c", 9], ["leaf", "#4c8a3c", 9]] },
+    "art": "stew", "tint": "mint",
     "ingredients": [
-      { "qty": "1 kg", "item": "chuck steak or gravy beef", "note": "cut in big chunks" },
-      { "qty": "1 tbsp", "item": "oil" },
-      { "qty": "1", "item": "onion", "note": "chopped" },
-      { "qty": "2 cloves", "item": "garlic", "note": "chopped" },
-      { "qty": "3", "item": "carrots", "note": "cut in thick pieces" },
-      { "qty": "8", "item": "small potatoes", "note": "left whole" },
-      { "qty": "2 tbsp", "item": "tomato paste" },
-      { "qty": "1 tbsp", "item": "Worcestershire sauce" },
-      { "qty": "2 cups (500 ml)", "item": "beef stock" },
-      { "qty": "2 tbsp", "item": "cornflour" }
+      { "qty": "1 kg", "item": "chuck steak or gravy beef", "food": "chuck-beef", "need": 1000, "note": "cut in big chunks" },
+      { "qty": "1 tbsp", "item": "oil", "food": "oil", "need": 20 },
+      { "qty": "1", "item": "onion", "food": "onion", "need": 1, "note": "chopped" },
+      { "qty": "2 cloves", "item": "garlic", "food": "garlic", "need": 2, "note": "chopped" },
+      { "qty": "3", "item": "carrots", "food": "carrot", "need": 3, "note": "cut in thick pieces" },
+      { "qty": "8", "item": "small potatoes", "food": "small-potato", "need": 8, "note": "left whole" },
+      { "qty": "2 tbsp", "item": "tomato paste", "food": "tomato-paste", "need": 40 },
+      { "qty": "1 tbsp", "item": "Worcestershire sauce", "food": "worcestershire", "need": 20 },
+      { "qty": "2 cups (500 ml)", "item": "beef stock", "food": "beef-stock", "need": 500 },
+      { "qty": "2 tbsp", "item": "cornflour", "food": "cornflour", "need": 16 }
     ],
     "steps": [
       { "title": "Brown the beef", "sear": { "time": 10, "level": "High" }, "uses": [1, 0], "text": "Add the oil. Put in half the beef. Leave it 3 minutes, turn it, then take it out. Do the other half.", "tip": "Use the plastic spoon that came with the cooker. Metal scratches the pot." },
@@ -37,18 +37,18 @@
     "serves": 4,
     "prep": 15,
     "liquidMl": 500,
-    "pot": { "base": "#8a5423", "bits": [["strip", "#5d2f1c", 16], ["ring", "#e8cf9a", 7], ["leaf", "#6d8a3a", 6]] },
+    "art": "dip", "tint": "coral",
     "video": { "site": "tiktok", "id": "7082098098184539435", "by": "@pressurecookingtoday", "url": "https://www.tiktok.com/@pressurecookingtoday/video/7082098098184539435" },
     "heads": "The video does not say the amounts or the cooking time. The ones here are our best guess.",
     "ingredients": [
-      { "qty": "750 g", "item": "rump or topside beef", "note": "ask the butcher to slice it thin" },
-      { "qty": "2 cups (500 ml)", "item": "beef stock" },
-      { "qty": "1 packet", "item": "French onion soup mix" },
-      { "qty": "1 tsp", "item": "garlic powder" },
-      { "qty": "1 tsp", "item": "dried thyme" },
-      { "qty": "4", "item": "long bread rolls" },
-      { "qty": "some", "item": "butter" },
-      { "qty": "8 slices", "item": "Swiss cheese" }
+      { "qty": "750 g", "item": "rump or topside beef", "food": "thin-beef", "need": 750, "note": "ask the butcher to slice it thin" },
+      { "qty": "2 cups (500 ml)", "item": "beef stock", "food": "beef-stock", "need": 500 },
+      { "qty": "1 packet", "item": "French onion soup mix", "food": "onion-soup", "need": 1 },
+      { "qty": "1 tsp", "item": "garlic powder", "food": "garlic-powder", "need": 3 },
+      { "qty": "1 tsp", "item": "dried thyme", "food": "thyme", "need": 1 },
+      { "qty": "4", "item": "long bread rolls", "food": "long-roll", "need": 4 },
+      { "qty": "some", "item": "butter", "food": "butter", "need": 40 },
+      { "qty": "8 slices", "item": "Swiss cheese", "food": "swiss", "need": 8 }
     ],
     "steps": [
       { "title": "Beef in", "uses": [0], "text": "Put the sliced beef in the pot. Pull the slices apart so they are not in one lump.", "at": 2, "until": 4 },
@@ -69,15 +69,15 @@
     "serves": 6,
     "prep": 10,
     "liquidMl": 375,
-    "pot": { "base": "#8c2f16", "bits": [["strip", "#d98d4e", 18], ["strip", "#b85e2b", 10], ["leaf", "#4c8a3c", 5]] },
+    "art": "pulled", "tint": "lilac",
     "ingredients": [
-      { "qty": "1 kg", "item": "chicken thigh fillets", "note": "thawed, not frozen" },
-      { "qty": "1 cup (250 ml)", "item": "BBQ sauce" },
-      { "qty": "½ cup (125 ml)", "item": "chicken stock" },
-      { "qty": "1 tbsp", "item": "Worcestershire sauce" },
-      { "qty": "1 tsp", "item": "smoked paprika" },
-      { "qty": "6", "item": "soft bread rolls" },
-      { "qty": "1 bag", "item": "coleslaw" }
+      { "qty": "1 kg", "item": "chicken thigh fillets", "food": "chicken", "need": 1000, "note": "thawed, not frozen" },
+      { "qty": "1 cup (250 ml)", "item": "BBQ sauce", "food": "bbq", "need": 250 },
+      { "qty": "½ cup (125 ml)", "item": "chicken stock", "food": "chicken-stock", "need": 125 },
+      { "qty": "1 tbsp", "item": "Worcestershire sauce", "food": "worcestershire", "need": 20 },
+      { "qty": "1 tsp", "item": "smoked paprika", "food": "paprika", "need": 3 },
+      { "qty": "6", "item": "soft bread rolls", "food": "roll", "need": 6 },
+      { "qty": "1 bag", "item": "coleslaw", "food": "coleslaw", "need": 1 }
     ],
     "steps": [
       { "title": "Mix the sauce", "uses": [1, 2, 3, 4], "text": "Put these in the pot and stir." },
@@ -96,15 +96,15 @@
     "serves": 6,
     "prep": 15,
     "liquidMl": 1500,
-    "pot": { "base": "#dda83c", "bits": [["cube", "#f6e7c4", 9], ["disc", "#ee8a2c", 10], ["ring", "#a9c96a", 8], ["leaf", "#3f7d3a", 8]] },
+    "art": "soup", "tint": "sky",
     "ingredients": [
-      { "qty": "600 g", "item": "chicken thigh fillets", "note": "thawed, not frozen" },
-      { "qty": "1", "item": "onion", "note": "chopped" },
-      { "qty": "3", "item": "carrots", "note": "sliced" },
-      { "qty": "2 sticks", "item": "celery", "note": "sliced" },
-      { "qty": "2", "item": "potatoes", "note": "cut in chunks" },
-      { "qty": "6 cups (1.5 litres)", "item": "chicken stock" },
-      { "qty": "a handful", "item": "parsley", "note": "chopped" }
+      { "qty": "600 g", "item": "chicken thigh fillets", "food": "chicken", "need": 600, "note": "thawed, not frozen" },
+      { "qty": "1", "item": "onion", "food": "onion", "need": 1, "note": "chopped" },
+      { "qty": "3", "item": "carrots", "food": "carrot", "need": 3, "note": "sliced" },
+      { "qty": "2 sticks", "item": "celery", "food": "celery", "need": 2, "note": "sliced" },
+      { "qty": "2", "item": "potatoes", "food": "potato", "need": 2, "note": "cut in chunks" },
+      { "qty": "6 cups (1.5 litres)", "item": "chicken stock", "food": "chicken-stock", "need": 1500 },
+      { "qty": "a handful", "item": "parsley", "food": "parsley", "need": 1, "note": "chopped" }
     ],
     "steps": [
       { "title": "Everything in", "uses": [0, 1, 2, 3, 4, 5], "text": "Put all of these in the pot. Pour the stock in last.", "tip": "Stay under the MAX line inside the pot." },
@@ -117,15 +117,16 @@
   {
     "id": "fluffy-rice",
     "title": "Plain rice",
+    "side": true,
     "blurb": "The cooker picks the time for you.",
     "kind": "pressure",
     "serves": 4,
     "prep": 5,
     "liquidMl": 360,
-    "pot": { "base": "#e9e2d0", "bits": [["grain", "#fffdf6", 90], ["grain", "#d8cdb2", 30]] },
+    "art": "rice-bowl", "tint": "sun",
     "ingredients": [
-      { "qty": "2 cooker cups", "item": "white rice", "note": "use the small cup that came with the cooker" },
-      { "qty": "to the 2 line", "item": "water" }
+      { "qty": "2 cooker cups", "item": "white rice", "food": "rice", "need": 300, "note": "use the small cup that came with the cooker" },
+      { "qty": "to the 2 line", "item": "water", "free": true }
     ],
     "steps": [
       { "title": "Wash the rice", "uses": [0], "text": "Put the rice in a bowl or sieve. Rinse it with cold water until the water looks clear. Drain it." },
