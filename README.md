@@ -21,6 +21,7 @@ Live from `docs/` on GitHub Pages. This repository is public: no names, addresse
 | `pot` | drawing: `base` colour plus `bits` of `[shape, colour, how many]`. Shapes: cube, ball, disc, ring, leaf, strip, grain |
 | `video` | `site` (tiktok, youtube, instagram), `id`, `by`, `url` |
 | `heads` | yellow note at the top. Say here when amounts or times are a guess |
+| `steps[].uses` | which ingredients go in now, by position (first is 0). Shows the amounts on that screen |
 | `steps[].at` / `until` | seconds in the video for "Show me this bit" |
 | `steps[].sear` | `{time, level}`: adds the frying button screens around the step |
 | `steps[].cook` | `{mode, program, time, level}`: adds lid, buttons, waiting and opening screens |

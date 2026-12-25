@@ -121,12 +121,12 @@ export function panel(s = {}, { tappable = false } = {}) {
   const push = s.press === "knob" ? `<g class="push"><circle r="51"/><text y="7" text-anchor="middle">PUSH</text></g>` : "";
   const knobTap = tappable ? ` data-part="knob" tabindex="0" role="button" aria-label="Knob"` : "";
 
-  return `<svg class="panel" viewBox="0 0 360 470" role="img" aria-label="Front of the cooker${s.display ? `, screen shows ${s.display}` : ""}">
-    <path class="glass" d="M8 14H352V330C352 410 310 462 230 462H130C50 462 8 410 8 330Z"/>
+  return `<svg class="panel" viewBox="-12 8 384 460" role="img" aria-label="Front of the cooker${s.display ? `, screen shows ${s.display}` : ""}">
+    <path class="glass" d="M-8 24Q-8 14 2 14H358Q368 14 368 24V340C368 415 320 462 236 462H124C40 462 -8 415 -8 340Z"/>
     ${Object.entries(PROGRAM_POS).map(prog).join("")}
     <text class="digits" x="180" y="112" text-anchor="middle">${digits}</text>
     ${pill("Low", 154)}${pill("High", 206)}
-    <rect class="deck" x="24" y="182" width="312" height="208" rx="14"/>
+    <rect class="deck" x="10" y="182" width="340" height="208" rx="14"/>
     ${Object.entries(BUTTONS).map(btn).join("")}
     <g class="knob ${knobActive ? "hit" : ""}"${knobTap} transform="translate(180 288)"><circle class="ringo" r="40"/><circle class="cap" r="32"/>${turning}${push}</g>
     ${Object.entries(LOWER).map(low).join("")}

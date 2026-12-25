@@ -21,10 +21,10 @@
       { "qty": "2 tbsp", "item": "cornflour" }
     ],
     "steps": [
-      { "title": "Brown the beef", "sear": { "time": 10, "level": "High" }, "text": "Add the oil. Put in half the beef. Leave it 3 minutes, turn it, then take it out. Do the other half.", "tip": "Use the plastic spoon that came with the cooker. Metal scratches the pot." },
-      { "title": "Fill the pot", "text": "Put all the beef back in. Add the onion, garlic, carrots and potatoes. Add the tomato paste, Worcestershire sauce and stock. Stir well and scrape the bottom." },
+      { "title": "Brown the beef", "sear": { "time": 10, "level": "High" }, "uses": [1, 0], "text": "Add the oil. Put in half the beef. Leave it 3 minutes, turn it, then take it out. Do the other half.", "tip": "Use the plastic spoon that came with the cooker. Metal scratches the pot." },
+      { "title": "Fill the pot", "uses": [2, 3, 4, 5, 6, 7, 8], "text": "Put all the beef back in, then add these. Stir well and scrape the bottom." },
       { "title": "Cook it", "cook": { "mode": "pressure", "program": "beef", "time": 40 } },
-      { "title": "Make the gravy thick", "sear": { "time": 3, "level": "Low" }, "text": "Mix the cornflour with 3 tablespoons of cold water in a cup. Pour it in. Stir gently until the gravy is thick.", "tip": "Leave the lid off for this part." },
+      { "title": "Make the gravy thick", "sear": { "time": 3, "level": "Low" }, "uses": [9], "text": "Mix the cornflour with 3 tablespoons of cold water in a cup. Pour it in. Stir gently until the gravy is thick.", "tip": "Leave the lid off for this part." },
       { "title": "Eat", "text": "Taste it. Add salt and pepper if it needs it. Serve in bowls." }
     ],
     "keeps": "3 days in the fridge, or 3 months in the freezer."
@@ -51,12 +51,12 @@
       { "qty": "8 slices", "item": "Swiss cheese" }
     ],
     "steps": [
-      { "title": "Beef in", "text": "Put the sliced beef in the pot. Pull the slices apart so they are not in one lump.", "at": 2, "until": 4 },
-      { "title": "Stock in", "text": "Pour the beef stock over the beef.", "at": 4, "until": 6 },
-      { "title": "Add the flavour", "text": "Add the soup mix, garlic powder and thyme. Stir it all through.", "at": 6, "until": 9 },
+      { "title": "Beef in", "uses": [0], "text": "Put the sliced beef in the pot. Pull the slices apart so they are not in one lump.", "at": 2, "until": 4 },
+      { "title": "Stock in", "uses": [1], "text": "Pour the beef stock over the beef.", "at": 4, "until": 6 },
+      { "title": "Add the flavour", "uses": [2, 3, 4], "text": "Add these and stir them through.", "at": 6, "until": 9 },
       { "title": "Cook it", "cook": { "mode": "pressure", "program": "manual", "time": 10, "level": "High" } },
-      { "title": "Fill the rolls", "text": "Cut the rolls open and butter them. Lift the beef out with tongs and pile it on.", "at": 14, "until": 18 },
-      { "title": "Melt the cheese", "text": "Lay 2 slices of cheese on each roll. Put them under the grill for 1 to 2 minutes, until the cheese melts.", "tip": "Stay and watch. Bread burns fast.", "at": 18, "until": 20 },
+      { "title": "Fill the rolls", "uses": [5, 6], "text": "Cut the rolls open and butter them. Lift the beef out with tongs and pile it on.", "at": 14, "until": 18 },
+      { "title": "Melt the cheese", "uses": [7], "text": "Lay 2 slices of cheese on each roll. Put them under the grill for 1 to 2 minutes, until the cheese melts.", "tip": "Stay and watch. Bread burns fast.", "at": 18, "until": 20 },
       { "title": "Dip and eat", "text": "Pour the gravy from the pot into small bowls. Dip the roll in as you eat.", "at": 20, "until": 22 }
     ],
     "keeps": "Beef and gravy keep 3 days in the fridge."
@@ -80,11 +80,11 @@
       { "qty": "1 bag", "item": "coleslaw" }
     ],
     "steps": [
-      { "title": "Mix the sauce", "text": "Put the BBQ sauce, stock, Worcestershire sauce and paprika in the pot. Stir." },
-      { "title": "Chicken in", "text": "Add the chicken. Turn it over so the sauce covers all of it." },
+      { "title": "Mix the sauce", "uses": [1, 2, 3, 4], "text": "Put these in the pot and stir." },
+      { "title": "Chicken in", "uses": [0], "text": "Add the chicken. Turn it over so the sauce covers all of it." },
       { "title": "Cook it", "cook": { "mode": "slow", "time": 240, "level": "High" } },
       { "title": "Pull it apart", "text": "Lift the chicken into a big bowl. Pull it apart with two forks. Put it back in the sauce and stir.", "tip": "Do this in a bowl. Forks scratch the pot." },
-      { "title": "Eat", "text": "Pile it on the rolls with coleslaw." }
+      { "title": "Eat", "uses": [5, 6], "text": "Pile it on the rolls with coleslaw." }
     ],
     "keeps": "3 days in the fridge, or 3 months in the freezer."
   },
@@ -107,10 +107,10 @@
       { "qty": "a handful", "item": "parsley", "note": "chopped" }
     ],
     "steps": [
-      { "title": "Everything in", "text": "Put the chicken, onion, carrots, celery and potatoes in the pot. Pour in the stock.", "tip": "Stay under the MAX line inside the pot." },
+      { "title": "Everything in", "uses": [0, 1, 2, 3, 4, 5], "text": "Put all of these in the pot. Pour the stock in last.", "tip": "Stay under the MAX line inside the pot." },
       { "title": "Cook it", "cook": { "mode": "pressure", "program": "soup", "time": 30 } },
       { "title": "Shred the chicken", "text": "Lift the chicken into a bowl. Pull it apart with two forks. Put it back in the soup." },
-      { "title": "Eat", "text": "Stir in the parsley. Add salt and pepper if it needs it." }
+      { "title": "Eat", "uses": [6], "text": "Stir in the parsley. Add salt and pepper if it needs it." }
     ],
     "keeps": "3 days in the fridge, or 3 months in the freezer."
   },
@@ -128,8 +128,8 @@
       { "qty": "to the 2 line", "item": "water" }
     ],
     "steps": [
-      { "title": "Wash the rice", "text": "Put the rice in a bowl or sieve. Rinse it with cold water until the water looks clear. Drain it." },
-      { "title": "Rice and water in", "text": "Put the rice in the pot. Add water up to the 2 line for 2 cups of rice. The lines are on the inside of the pot.", "tip": "3 cups of rice goes to the 3 line, and so on." },
+      { "title": "Wash the rice", "uses": [0], "text": "Put the rice in a bowl or sieve. Rinse it with cold water until the water looks clear. Drain it." },
+      { "title": "Rice and water in", "uses": [1], "text": "Put the rice in the pot. Add water up to the 2 line for 2 cups of rice. The lines are on the inside of the pot.", "tip": "3 cups of rice goes to the 3 line, and so on." },
       { "title": "Cook it", "cook": { "mode": "pressure", "program": "rice", "time": 14 } },
       { "title": "Fluff it", "text": "Loosen the rice with the plastic spoon. Serve." }
     ],

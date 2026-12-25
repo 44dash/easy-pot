@@ -16,8 +16,12 @@ for (const r of recipes) {
   if (!r.ingredients?.length) bad("no ingredients");
   if (r.video && (!SITES.includes(r.video.site) || !r.video.id || !r.video.url)) bad("video needs site, id and url");
 
+  const used = new Set((r.steps ?? []).flatMap((s) => s.uses ?? []));
+  r.ingredients?.forEach((g, k) => { if (!used.has(k) && !g.unused) bad(`"${g.item}" is listed but no step uses it`); });
+
   for (const s of r.steps ?? []) {
     if (!s.title || !(s.text || s.cook)) bad(`step "${s.title ?? "?"}" needs a title and words`);
+    if (s.uses?.some((k) => !r.ingredients[k])) bad(`step "${s.title}" uses an ingredient that is not listed`);
     if (s.at != null && !r.video) bad(`step "${s.title}" points at a video that is not there`);
     if (s.until != null && s.until <= s.at) bad(`step "${s.title}" video bit ends before it starts`);
     if ((s.text ?? "").split(/[.!?]\s/).some((x) => x.split(" ").length > 20)) bad(`step "${s.title}" has a sentence over 20 words`);

@@ -3,6 +3,8 @@
   src: url("fonts/hyperlegible.woff2") format("woff2");
   font-weight: 200 800;
   font-display: swap;
+  /* no digits: this font puts a slash through 0, and the cooker's screen does not */
+  unicode-range: U+0020-002F, U+003A-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122;
 }
 
 :root {
@@ -81,8 +83,8 @@ button { cursor: pointer; border: 0; background: none; }
 .cooking #tabs { display: none; }
 
 /* ---------- recipe list ---------- */
-.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-.chip { min-height: 2.6rem; padding: .3rem .85rem; border-radius: 2rem; background: var(--plate); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.chip { min-height: 2.6rem; padding: .3rem .75rem; font-size: .95rem; border-radius: 2rem; background: var(--plate); font-weight: 600; }
 .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .cards { display: grid; gap: .8rem; }
 .card {
@@ -103,7 +105,7 @@ button { cursor: pointer; border: 0; background: none; }
 
 /* ---------- one recipe ---------- */
 .hero { display: grid; place-items: center; margin-top: -3.6rem; }
-.hero .pot, .hero .photo { width: min(62vw, 15rem); aspect-ratio: 1; }
+.hero .pot, .hero .photo { width: min(50vw, 12rem); aspect-ratio: 1; }
 .title { font-size: 1.9rem; margin-top: .8rem; }
 .blurb { margin-top: .3rem; color: var(--soft); }
 .love[aria-pressed="true"] { color: var(--hot); }
@@ -150,18 +152,30 @@ button { cursor: pointer; border: 0; background: none; }
 .cookbar [aria-pressed="true"] { background: var(--blue); color: #fff; }
 .track { height: .4rem; border-radius: 1rem; background: var(--bench); overflow: hidden; }
 .track i { display: block; height: 100%; background: var(--good); border-radius: inherit; transition: width .3s; }
-.screen { padding-top: 1.1rem; }
+.screen { padding-top: .9rem; }
 .screen h1 { font-size: 1.7rem; margin-top: .9rem; }
 .say { font-size: 1.35rem; line-height: 1.4; margin-top: .5rem; }
-.tip { margin-top: 1rem; padding: .8rem 1rem; border-radius: 1rem; background: #fff5cf; }
+.tip { margin-top: .8rem; padding: .6rem .9rem; border-radius: 1rem; background: #fff5cf; }
 .screen .second { margin-top: 1.2rem; }
 .press .screen h1 { font-size: 1rem; color: var(--soft); font-weight: 600; margin-top: .6rem; letter-spacing: 0; }
 .press .say { margin-top: .1rem; }
-.do .screen { padding-top: 2.2rem; }
-.do .screen h1 { font-size: 2.1rem; }
-.do .say { font-size: 1.5rem; margin-top: .9rem; }
-.eta { font-size: 1.45rem; text-align: center; margin: .6rem 0 1rem; }
-.eta b { display: block; font-size: 2.6rem; line-height: 1.1; color: var(--good); }
+/* words first, then a picture that shrinks to whatever room is left */
+.press .panel, .pic .scene { margin-top: .8rem; max-height: max(13rem, calc(100svh - 21rem)); }
+.pic .scene { max-height: max(8rem, calc(100svh - 25rem)); }
+.press .tip, .pic .tip { margin-top: .6rem; }
+.uses { list-style: none; padding: 0; margin-top: 1rem; border-radius: 1rem; background: var(--bench); }
+.uses li { display: grid; grid-template-columns: minmax(5.5rem, auto) 1fr; gap: .8rem; padding: .45rem .9rem; }
+.uses li + li { border-top: 2px solid var(--plate); }
+.uses small { line-height: 1.2; }
+.uses b { max-width: 8rem; }
+.do .screen { padding-top: 1.2rem; }
+.do .screen h1 { font-size: 1.9rem; margin-top: 0; }
+.do .say { font-size: 1.4rem; margin-top: .6rem; }
+.eta { font-size: 1.2rem; text-align: center; margin: .3rem 0 .6rem; }
+.wait .scene { max-height: 16svh; }
+.wait .say { font-size: 1.2rem; }
+.wait .screen h1 { margin-top: .7rem; font-size: 1.4rem; }
+.eta b { display: block; font-size: 2.3rem; line-height: 1.1; color: var(--good); }
 .bar { list-style: none; padding: 0; display: flex; gap: .3rem; font-size: .9rem; color: var(--soft); }
 .bar li { flex: 1; }
 .bar span { display: block; height: .5rem; border-radius: 1rem; background: var(--hot); margin-bottom: .3rem; }
@@ -169,13 +183,13 @@ button { cursor: pointer; border: 0; background: none; }
 .bar li:last-child span { background: var(--good); }
 
 /* ---------- cooker drawing ---------- */
-.panel { display: block; width: 100%; max-width: 19rem; max-height: 52vh; margin: 0 auto; font-family: inherit; }
+.panel { display: block; width: 100%; max-width: 20rem; margin: 0 auto; font-family: inherit; }
 .glass { fill: var(--glass); }
 .deck { fill: #252c33; }
 .panel text { fill: #e8eef2; font-size: 15px; font-weight: 500; }
 .panel .prog.off { opacity: .4; }
 .panel .prog.on { fill: var(--glow); font-weight: 750; }
-.panel .digits { font-size: 48px; font-weight: 600; fill: #fff; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+.panel .digits { font-family: system-ui, sans-serif; font-size: 46px; font-weight: 600; fill: #fff; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
 .pill { opacity: .28; }
 .pill rect { fill: #fff; }
 .pill text { fill: var(--glass); font-size: 13px; font-weight: 700; }
@@ -200,7 +214,7 @@ button { cursor: pointer; border: 0; background: none; }
 [data-part] { cursor: pointer; outline: none; }
 [data-part]:focus-visible .pad, [data-part]:focus-visible .ringo { stroke: var(--glow); stroke-width: 4; }
 
-.scene { display: block; width: 100%; max-width: 23rem; max-height: 40vh; margin: 0 auto; }
+.scene { display: block; width: 100%; max-width: 23rem; margin: 0 auto; }
 .lid { fill: #39424a; }
 .handle { fill: #20262c; }
 .rim { fill: #12171b; }
@@ -225,7 +239,7 @@ button { cursor: pointer; border: 0; background: none; }
 
 /* ---------- my cooker ---------- */
 .tapme { background: var(--plate); border-radius: 1.4rem; padding: 1rem; }
-.tapme .panel { margin-top: .8rem; max-height: none; }
+.tapme .panel { margin-top: .8rem; }
 #part:not(:empty) { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 #part b { font-size: 1.15rem; }
 #part .second { margin-top: .8rem; }
@@ -279,3 +293,6 @@ textarea { display: block; line-height: 1.4; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
+
+/* short phones: words matter more than the steam drawing */
+@media (max-height: 600px) { .wait .scene { display: none; } }

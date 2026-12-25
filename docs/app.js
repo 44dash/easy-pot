@@ -121,14 +121,14 @@ function home() {
   const card = (r) => `<a class="card" href="#/r/${esc(r.id)}">
       <div class="art">${picture(r)}</div>
       <div><h2>${esc(r.title)}</h2><p>${KIND[r.kind] ?? ""}<br>${short(allUp(r))} all up</p>
-      ${r.video ? `<span class="tag">${icon("play")}Video</span>` : ""}${loves.includes(r.id) ? `<span class="tag love">${icon("heart")}Favourite</span>` : ""}</div></a>`;
+      ${r.video ? `<span class="tag">${icon("play")}Video</span>` : ""}${loves.includes(r.id) ? `<span class="tag love">${icon("heart")}Loved</span>` : ""}</div></a>`;
 
   return `<header class="top home"><h1>What’s for dinner?</h1>
       <button class="aa" data-do="size" aria-label="Change text size">A<span>A</span></button></header>
     ${cooking ? `<a class="now" href="#/cook/${esc(now.id)}"><span><b>You are cooking: ${esc(cooking.title)}</b>${now.readyAt ? `Ready about ${clockTime(now.readyAt)}` : "Go back to your step"}</span>${icon("play")}</a>` : ""}
     ${onIphone && !installed && !store.get("hideInstall", false) ? `<aside class="install"><b>Put this on your home screen</b>
       <p>Tap the Share button in Safari, then <b>Add to Home Screen</b>.</p><button class="plainbtn" data-do="hideInstall">Hide this</button></aside>` : ""}
-    <div class="chips">${chip("all", "All")}${chip("pressure", "Pressure")}${chip("slow", "Slow")}${chip("loves", "Favourites")}</div>
+    <div class="chips">${chip("all", "All")}${chip("pressure", "Pressure")}${chip("slow", "Slow")}${chip("loves", "Loved")}</div>
     <div class="cards">${list.map(card).join("") || `<p class="empty">${filter === "loves" ? "Tap the heart on a recipe to keep it here." : "Nothing here yet."}</p>`}</div>`;
 }
 
@@ -164,7 +164,7 @@ function recipePage(id) {
 }
 
 // ---------- cooking, one thing per screen ----------
-const WAKE = "Is it plugged in? If the screen is dark, push the knob once.";
+const WAKE = "Screen dark? Check the plug, then push the knob.";
 
 function screens(r) {
   const out = [];
@@ -172,7 +172,7 @@ function screens(r) {
     const push = (x) => out.push({ n, step: s.title, ...x });
     const buttons = (setting, first) => presses(setting).forEach((p, i, list) =>
       push({ kind: "press", press: p, title: `Button ${i + 1} of ${list.length}`, text: p.say, tip: i ? "" : first }));
-    const doing = { kind: "do", title: s.title, text: s.text, tip: s.tip, at: s.at, until: s.until };
+    const doing = { kind: "do", uses: (s.uses ?? []).map((k) => r.ingredients[k]), title: s.title, text: s.text, tip: s.tip, at: s.at, until: s.until };
     if (s.sear) {
       buttons({ mode: "sear", ...s.sear }, `Leave the lid off. ${WAKE}`);
       push(doing);
@@ -216,7 +216,7 @@ function cookPage(id, where) {
       <p>Step ${s.n + 1} of ${r.steps.length}<b>${esc(s.step)}</b></p>
       <button class="round" data-do="read" aria-pressed="${store.get("read", false)}" aria-label="Read it out loud">${icon("sound")}</button></header>
     <div class="track" aria-hidden="true"><i style="width:${((i + 1) / list.length) * 100}%"></i></div>
-    <div class="screen">${body}<h1>${esc(s.title)}</h1>${text ? `<p class="say">${rich(text)}</p>` : ""}${tip ? `<p class="tip">${rich(tip)}</p>` : ""}
+    <div class="screen">${s.kind === "wait" ? body : ""}<h1>${esc(s.title)}</h1>${text ? `<p class="say">${rich(text)}</p>` : ""}${s.uses?.length ? `<ul class="uses">${s.uses.map((g) => `<li><b>${esc(g.qty)}</b><span>${esc(g.item)}${g.note ? `<small>${esc(g.note)}</small>` : ""}</span></li>`).join("")}</ul>` : ""}${tip ? `<p class="tip">${rich(tip)}</p>` : ""}${s.kind === "wait" ? "" : body}
       ${s.at != null && r.video ? `<button class="second" data-do="watch" data-id="${key}" data-at="${s.at}" data-until="${s.until ?? ""}">${icon("play")}Show me this bit</button>` : ""}</div>
     <div class="dock two"><button class="prev" data-do="step" data-id="${key}" data-i="${i - 1}" ${i ? "" : "disabled"}>Back</button>
       <button class="go" data-do="${last ? "finish" : "step"}" data-id="${key}" data-i="${i + 1}">${s.kind === "wait" ? "It has beeped" : last ? "All done" : "Next"}</button></div></div>`;
