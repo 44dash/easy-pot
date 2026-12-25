@@ -151,8 +151,8 @@ export const pinPicture = () => `<div class="scene pins">
     <figure class="no"><img src="food/pin-up.webp" alt=""><figcaption><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Pin up: wait</figcaption></figure>
     <figure class="yes"><img src="food/pin-down.webp" alt=""><figcaption><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Pin down: safe</figcaption></figure></div>`;
 
-export const cookerPicture = (steam) => `<div class="simmer"><img src="food/cooker.webp" alt="Your cooker">${steam
-  ? `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M38 96c-16-14 12-24 0-42s10-26 0-44"/><path d="M60 92c-16-14 12-24 0-44s10-26 0-44"/><path d="M82 96c-16-14 12-24 0-42s10-26 0-44"/></svg>` : ""}</div>`;
+export const cookerPicture = (words, steam) => `<div class="simmer">${words}<div><img src="food/cooker.webp" alt="Your cooker">${steam
+  ? `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M38 96c-16-14 12-24 0-42s10-26 0-44"/><path d="M60 92c-16-14 12-24 0-44s10-26 0-44"/><path d="M82 96c-16-14 12-24 0-42s10-26 0-44"/></svg>` : ""}</div></div>`;
 
 // Light bar on the rim: heating, cooking, keep warm.
 export function barPicture(quiet) {

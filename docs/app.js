@@ -120,7 +120,11 @@ async function send(title, text) {
 
 // ---------- recipe list ----------
 const SIZES = [["Normal", 19], ["Big", 22], ["Biggest", 25]];
-const applySize = () => { document.documentElement.style.fontSize = SIZES[store.get("size", 0)][1] + "px"; };
+const applySize = () => {
+  const n = store.get("size", 0), page = document.documentElement;
+  page.style.fontSize = SIZES[n][1] + "px";
+  page.classList.toggle("tight", innerWidth / SIZES[n][1] < 18.5); // big words on a small phone: pictures make room
+};
 
 let filter = "all";
 const onList = (id) => store.get("dinners", []).includes(id);
@@ -216,7 +220,7 @@ function screens(r) {
 function waiting(c, readyAt) {
   const time = sayTime(timeOf(c)), steam = steamy(c);
   return {
-    body: `${cookerPicture(steam)}<p class="eta">Ready about <b>${clockTime(readyAt)}</b></p>${barPicture(!steam)}`,
+    body: `${cookerPicture(`<p class="eta">Ready about <b>${clockTime(readyAt)}</b></p>`, steam)}${barPicture(!steam)}`,
     text: steam
       ? `It heats up first, then cooks for ${time}. Then it **puffs out steam by itself**. That is normal.`
       : `It cooks for ${time}. It beeps when it is done, then keeps the food warm.`,
@@ -460,7 +464,7 @@ function markMore() {
   if (more) more.hidden = $(".screen").getBoundingClientRect().bottom <= $(".dock").getBoundingClientRect().top + 14;
 }
 addEventListener("scroll", markMore, { passive: true });
-addEventListener("resize", markMore);
+addEventListener("resize", () => { applySize(); markMore(); });
 
 // ---------- taps ----------
 const flip = (list, x) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
