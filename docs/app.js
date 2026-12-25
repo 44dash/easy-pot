@@ -71,6 +71,7 @@ const ICON = {
   add: `<path d="M12 5v14M5 12h14"/>`,
   back: `<path d="M15 5l-7 7 7 7"/>`,
   close: `<path d="M6 6l12 12M18 6L6 18"/>`,
+  down: `<path d="M12 5v14M6 13l6 6 6-6"/>`,
   play: `<path d="M8 5v14l11-7z" fill="currentColor"/>`,
   tick: `<path d="M5 13l4 4L19 7"/>`,
   heart: `<path d="M12 20S4 15 4 9.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15 12 20 12 20z"/>`,
@@ -218,7 +219,7 @@ function cookPage(id, where) {
     <div class="track" aria-hidden="true"><i style="width:${((i + 1) / list.length) * 100}%"></i></div>
     <div class="screen">${s.kind === "wait" ? body : ""}<h1>${esc(s.title)}</h1>${text ? `<p class="say">${rich(text)}</p>` : ""}${s.uses?.length ? `<ul class="uses">${s.uses.map((g) => `<li><b>${esc(g.qty)}</b><span>${esc(g.item)}${g.note ? `<small>${esc(g.note)}</small>` : ""}</span></li>`).join("")}</ul>` : ""}${tip ? `<p class="tip">${rich(tip)}</p>` : ""}${s.kind === "wait" ? "" : body}
       ${s.at != null && r.video ? `<button class="second" data-do="watch" data-id="${key}" data-at="${s.at}" data-until="${s.until ?? ""}">${icon("play")}Show me this bit</button>` : ""}</div>
-    <div class="dock two"><button class="prev" data-do="step" data-id="${key}" data-i="${i - 1}" ${i ? "" : "disabled"}>Back</button>
+    <div class="dock two"><button class="more" data-do="more" hidden>More below ${icon("down")}</button><button class="prev" data-do="step" data-id="${key}" data-i="${i - 1}" ${i ? "" : "disabled"}>Back</button>
       <button class="go" data-do="${last ? "finish" : "step"}" data-id="${key}" data-i="${i + 1}">${s.kind === "wait" ? "It has beeped" : last ? "All done" : "Next"}</button></div></div>`;
 }
 
@@ -403,10 +404,19 @@ function render() {
     if (lastPage !== null) view.focus({ preventScroll: true });
   }
   lastPage = location.hash;
+  markMore();
   keepAwake(page === "cook");
   speak();
 }
 addEventListener("hashchange", render);
+
+// Says so when part of a cooking screen is hidden under the buttons.
+function markMore() {
+  const more = $(".more");
+  if (more) more.hidden = $(".screen").getBoundingClientRect().bottom <= $(".dock").getBoundingClientRect().top + 14;
+}
+addEventListener("scroll", markMore, { passive: true });
+addEventListener("resize", markMore);
 
 // ---------- taps ----------
 const flip = (list, x) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
@@ -433,6 +443,7 @@ const actions = {
   },
   step: (d) => { history.replaceState(null, "", `#/cook/${encodeURIComponent(d.id)}/${d.i}`); render(); },
   finish: (d) => { store.set("cooking", null); store.set("have." + d.id, []); toast("Enjoy your dinner"); go("#/"); },
+  more: () => scrollBy({ top: innerHeight * 0.5, behavior: "smooth" }),
   read: () => { store.set("read", !store.get("read", false)); render(); },
   watch: (d) => openVideo(find(d.id), d.at ? { at: +d.at, until: +d.until || null } : null),
   wholeVideo: (d, el) => { video.clip = null; player("seekTo", 0); player("play"); el.remove(); },

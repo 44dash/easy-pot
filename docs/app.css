@@ -142,6 +142,9 @@ button { cursor: pointer; border: 0; background: none; }
 .dock.two .prev { max-width: 7rem; background: var(--bench); }
 .dock.two .prev:disabled { opacity: .35; }
 .dock.two .go { max-width: 24rem; }
+.more { position: absolute; bottom: calc(100% + .4rem); display: flex; align-items: center; gap: .3rem; padding: .35rem .9rem; min-height: 2.4rem; border-radius: 2rem; background: var(--ink); color: #fff; font-weight: 700; }
+.more[hidden] { display: none; }
+.more .i { width: 1.1em; height: 1.1em; }
 
 /* ---------- cooking ---------- */
 .cooking, .cooking #view { background: var(--plate); }
